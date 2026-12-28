@@ -19,10 +19,11 @@ ranked AS (
 ),
 current_cohort AS (
     SELECT ward, eligible, readmitted,
-        CASE WHEN variants > 1 OR eligible IS NULL OR readmitted IS NULL
+        CASE WHEN revision_no IS NULL OR period_id IS NULL
+            OR ward IS NULL OR TRIM(ward) = '' OR variants > 1 OR eligible IS NULL OR readmitted IS NULL
             OR eligible < 0 OR readmitted < 0 OR readmitted > eligible
             THEN 1 ELSE 0 END AS bad
-    FROM ranked WHERE revision_no = latest
+    FROM ranked WHERE revision_no = latest OR revision_no IS NULL
 ),
 totals AS (
     SELECT ward, SUM(eligible) AS denominator, SUM(readmitted) AS numerator,

@@ -8,6 +8,14 @@ North reports 12 readmissions. South reports eight. South has the higher rate be
 
 ![North 10 percent, South 20 percent, combined 12.5 percent](preview.png)
 
+## Can an incomplete correction change the published rate?
+
+The original query returned a pooled rate in five cases with incomplete keys. [The revised query](audit.sql) withholds all five and preserves the North result. This is a reporting safeguard on fictional data. It says nothing about clinical quality.
+
+[![Incorrect pooled reports fell from 5 of 10 to zero on the same synthetic cases.](finding.svg)](RESEARCH.md)
+
+[Source code](evidence.py) · [Results](evidence.json) · [Regression tests](test_evidence.py) · [Reproduce the experiment](RESEARCH.md)
+
 ## Reproduce the result
 
 Paste [audit.sql](audit.sql) into an approved Snowsight worksheet. This single SELECT uses fictional counts and creates no objects. Warehouse compute may incur charges. For a local check with Python 3.10+ and SQLite, run
@@ -32,6 +40,6 @@ The [tests](test_audit.py) exercise repeated deliveries, stale revisions, confli
 
 ## Assumptions and origin
 
-The input contract assumes named wards, valid integer periods and revisions, and mutually exclusive 30-day follow-up cohorts. The fixture contains no patient identifiers or real outcomes. It cannot establish eligibility, risk adjustment or quality of care. This is an aggregate data engineering exercise, unsuitable for clinical decisions.
+The audit blocks missing ward, period and revision keys. It assumes integer periods and revisions for populated keys, and mutually exclusive 30-day follow-up cohorts. The fixture contains no patient identifiers or real outcomes. It cannot establish eligibility, risk adjustment or quality of care. This is an aggregate data engineering exercise, unsuitable for clinical decisions.
 
 I extended my earlier synthetic cohort example after reviewing the [Snowflake Labs clinical quality accelerator](https://github.com/Snowflake-Labs/sf-hcls-solutions/tree/main/solutions/clinical-quality-agent). This independent, AI-assisted implementation focuses on denominator corrections. It does not include the accelerator code or require Cortex.

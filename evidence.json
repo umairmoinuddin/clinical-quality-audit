@@ -1,0 +1,272 @@
+{
+  "correction": {
+    "input": [
+      "South",
+      1,
+      3,
+      80,
+      8
+    ],
+    "expected": [
+      20,
+      200,
+      10,
+      "AVAILABLE"
+    ],
+    "baseline": [
+      20,
+      200,
+      10.0,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      20,
+      200,
+      10.0,
+      "AVAILABLE"
+    ]
+  },
+  "retry": {
+    "input": [
+      "South",
+      1,
+      2,
+      40,
+      8
+    ],
+    "expected": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ],
+    "baseline": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ]
+  },
+  "stale": {
+    "input": [
+      "South",
+      1,
+      1,
+      99,
+      1
+    ],
+    "expected": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ],
+    "baseline": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ]
+  },
+  "conflict": {
+    "input": [
+      "South",
+      1,
+      2,
+      40,
+      9
+    ],
+    "expected": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "baseline": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "candidate": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ]
+  },
+  "impossible": {
+    "input": [
+      "South",
+      1,
+      3,
+      5,
+      8
+    ],
+    "expected": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "baseline": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "candidate": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ]
+  },
+  "unknown revision": {
+    "input": [
+      "South",
+      1,
+      null,
+      40,
+      9
+    ],
+    "expected": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "baseline": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ]
+  },
+  "new period without revision": {
+    "input": [
+      "South",
+      3,
+      null,
+      90,
+      7
+    ],
+    "expected": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "baseline": [
+      20,
+      160,
+      12.5,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ]
+  },
+  "unknown period": {
+    "input": [
+      "South",
+      null,
+      1,
+      40,
+      8
+    ],
+    "expected": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "baseline": [
+      28,
+      200,
+      14.0,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ]
+  },
+  "unknown ward": {
+    "input": [
+      null,
+      1,
+      1,
+      40,
+      8
+    ],
+    "expected": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "baseline": [
+      28,
+      200,
+      14.0,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ]
+  },
+  "blank ward": {
+    "input": [
+      "  ",
+      1,
+      1,
+      40,
+      8
+    ],
+    "expected": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ],
+    "baseline": [
+      28,
+      200,
+      14.0,
+      "AVAILABLE"
+    ],
+    "candidate": [
+      null,
+      null,
+      null,
+      "WITHHELD"
+    ]
+  }
+}
