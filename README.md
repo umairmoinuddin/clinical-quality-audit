@@ -16,6 +16,14 @@ The original query returned a pooled rate in five cases with incomplete keys. [T
 
 [Source code](evidence.py) · [Results](evidence.json) · [Regression tests](test_evidence.py) · [Reproduce the experiment](RESEARCH.md)
 
+## My engineering decisions
+
+- **Design** — I designed a check for when a corrected ward count should block a combined readmission rate.
+- **Implementation** — I implemented [revision and duplicate checks in SQL](audit.sql) and tested the numerator, denominator and reporting status together.
+- **AI assistance** — I used AI to help implement the audit on fictional cohorts.
+- **What failed** — The original query published five of seven reports it should have withheld. The [revised query](RESEARCH.md) withheld all seven and kept all three valid reports.
+- **Before production** — I’d reconcile cohort membership across wards and have the reporting owner sign off on corrected totals before publication.
+
 ## Reproduce the result
 
 Paste [audit.sql](audit.sql) into an approved Snowsight worksheet. This single SELECT uses fictional counts and creates no objects. Warehouse compute may incur charges. For a local check with Python 3.10+ and SQLite, run
