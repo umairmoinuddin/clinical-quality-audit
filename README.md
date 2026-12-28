@@ -2,7 +2,12 @@
 
 North reports 12 readmissions. South reports eight. South has the higher rate because its latest submission corrects the eligible count from 100 to 40. A duplicate copy of that correction must not double the cohort.
 
-![North 10 percent, South 20 percent, combined 12.5 percent](preview.png)
+<table><tr>
+<td width="26%"><img src="ward.jpg" alt="Empty patient room at the NIH Clinical Research Center"></td>
+<td width="74%"><img src="preview.png" alt="North 10 percent, South 20 percent, combined 12.5 percent"></td>
+</tr></table>
+
+[Patient room with hospital bed](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg) by Diane A. Reid, National Cancer Institute, public domain. The photograph illustrates the setting. All ward names and readmission figures are fictional.
 
 ## Reproduce the result
 
